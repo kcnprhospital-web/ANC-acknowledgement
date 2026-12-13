@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbe3ea">
+<title>ANC Colour Coding v2 Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf6f3;--card:#ffffff;--ink:#3d2c35;--muted:#8a7480;--line:#f1e1e5;
+  --brand:#b4446c;--brand-ink:#ffffff;--brand-soft:#fbe8ee;
+  --blush:#fbe3ea;--peach:#fde9dd;--lav:#ece6fa;--sage:#e3f1ea;
+  --lav-ink:#6b5aa8;--sage-ink:#3f8a6e;--peach-ink:#b0623a;
+  --s1:#d4587a;--s2:#e88aa0;--s3:#efb47c;--s4:#6db69a;--s5:#3e9a7a;
+  --err:#c0365c;--err-soft:#fff0f4;
+  --good:#3e9a7a;--mid:#d98b45;--bad:#d4587a;
+  --shadow:0 2px 6px rgba(180,68,108,.05),0 10px 30px rgba(180,68,108,.08);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1d1519;--card:#281d23;--ink:#f6e9ee;--muted:#c2a8b4;--line:#3d2d36;
+  --brand:#f08fb0;--brand-ink:#2a1020;--brand-soft:#3b2430;
+  --blush:#3a2430;--peach:#3a2a22;--lav:#2b2540;--sage:#1f3329;
+  --lav-ink:#b9abf0;--sage-ink:#8fd3b5;--peach-ink:#f2b38f;
+  --err:#ff8fae;--err-soft:#3a1d27;--shadow:none;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito','Kantumruy Pro',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+html:lang(km) body{font-family:'Kantumruy Pro','Nunito',system-ui,sans-serif}
+[hidden]{display:none!important}
+svg{display:block}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blush) 0%,var(--peach) 55%,var(--lav) 100%);border-radius:0 0 32px 32px;padding:16px 16px 30px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;opacity:.55;pointer-events:none}
+.hero::before{width:220px;height:220px;right:-70px;top:-80px;background:radial-gradient(circle,#fff 0%,transparent 70%)}
+.hero::after{width:160px;height:160px;left:-60px;bottom:-70px;background:radial-gradient(circle,#fff 0%,transparent 70%)}
+@media (prefers-color-scheme:dark){.hero::before,.hero::after{opacity:.08}}
+.hero-in{max-width:720px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.org{margin:0;font-size:13px;font-weight:600;color:var(--brand)}
+.lang{background:rgba(255,255,255,.75);color:var(--brand);border:1px solid rgba(180,68,108,.25);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+@media (prefers-color-scheme:dark){.lang{background:rgba(0,0,0,.25)}}
+.hero-body{display:flex;align-items:center;gap:12px;margin-top:10px}
+.hero-text{flex:1;min-width:0}
+.hero h1{margin:0 0 6px;font-size:22px;line-height:1.4;font-weight:800}
+.hero .sub{margin:0;font-size:14.5px;color:var(--muted)}
+.logo{flex:0 0 112px;width:112px;height:auto;aspect-ratio:1;border-radius:26px;background:#fff;padding:4px;box-shadow:0 8px 22px rgba(180,68,108,.18)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+@media (prefers-color-scheme:dark){.pill{background:rgba(0,0,0,.22)}}
+.pill svg{width:16px;height:16px;color:var(--brand)}
+
+/* ---------- Layout & cards ---------- */
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:20px 16px;margin-top:18px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--lav);border:0;margin-top:-14px;position:relative;z-index:2}
+.notice .ic{flex:0 0 36px;height:36px;border-radius:12px;background:var(--card);color:var(--lav-ink);display:flex;align-items:center;justify-content:center}
+.notice p{margin:0;font-size:14.5px}
+.intro{margin:0;font-size:15px;color:var(--muted)}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.sec-ic{flex:0 0 44px;height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.sec-ic svg{width:24px;height:24px}
+.t-blush{background:var(--blush);color:var(--brand)}
+.t-lav{background:var(--lav);color:var(--lav-ink)}
+.t-sage{background:var(--sage);color:var(--sage-ink)}
+.t-peach{background:var(--peach);color:var(--peach-ink)}
+.sec-head h2{margin:0;font-size:19px;line-height:1.35}
+.sec-head .step{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.sec-hint{margin:6px 0 4px;color:var(--muted);font-size:14px}
+.info{border-radius:18px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+
+.field{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;transition:border-color .2s,background .2s}
+.qlabel{margin:0 0 10px;font-weight:700}
+.hint{margin:-6px 0 10px;font-size:13px;color:var(--muted)}
+.subhead{margin:22px 0 0;font-weight:700;font-size:15.5px;color:var(--brand)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input,.sc input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:14.5px;background:var(--card);user-select:none;transition:.15s}
+.chip span:hover{border-color:var(--brand)}
+.chip input:checked+span{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:700}
+.chip input:checked+span::before{content:"♥";margin-right:6px;font-size:12px}
+.chip input:focus-visible+span,.sc input:focus-visible+span{outline:2px solid var(--lav-ink);outline-offset:2px}
+.chip input:disabled+span{opacity:.45;cursor:not-allowed}
+
+/* rating */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--bg);border-radius:16px;padding:10px 12px;margin-top:10px}
+.lg{display:flex;align-items:center;gap:6px;font-size:13px}
+.lg svg{width:20px;height:20px;color:var(--c)}
+.qtext{margin:0;display:flex;gap:8px;font-weight:600}
+.qnum{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:1px 8px;height:fit-content;margin-top:3px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.sc{--c:var(--muted)}
+.sc[data-v="1"]{--c:var(--s1)}.sc[data-v="2"]{--c:var(--s2)}.sc[data-v="3"]{--c:var(--s3)}.sc[data-v="4"]{--c:var(--s4)}.sc[data-v="5"]{--c:var(--s5)}
+.sc>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:62px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--muted);cursor:pointer;font-weight:800;font-size:13px;user-select:none;transition:.15s;text-align:center;line-height:1.15}
+.sc>span svg{width:24px;height:24px;color:var(--c)}
+.sc>span:hover{border-color:var(--c)}
+.sc input:checked+span{background:var(--c);border-color:var(--c);color:#fff;transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.sc input:checked+span svg{color:#fff}
+.sc[data-v="3"] input:checked+span,.sc[data-v="3"] input:checked+span svg{color:#4a2e1c}
+.cap{margin:8px 0 0;font-size:13px;color:var(--brand);min-height:1em;font-weight:700}
+
+/* text inputs */
+.tin,textarea,.nin{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:11px 12px}
+textarea{resize:vertical;min-height:100px}
+select.tin{appearance:auto;cursor:pointer;font-weight:600}
+.tin:focus,textarea:focus,.nin:focus{outline:none;border-color:var(--brand);background:var(--card)}
+.numrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nin{width:140px;font-size:18px;font-weight:700;text-align:center}
+.nin:disabled{opacity:.4}
+.unit{color:var(--muted);font-size:14px}
+.count{text-align:right;font-size:12px;color:var(--muted);margin-top:2px}
+.missing{border-color:var(--err)!important;background:var(--err-soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* bottom dock */
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(180,68,108,.08);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:10}
+.dock-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.prog{flex:1;min-width:0}
+.prog-txt{font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.track{height:8px;background:var(--brand-soft);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--s2),var(--brand),var(--lav-ink));border-radius:99px;transition:width .3s}
+.btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 20px;background:var(--brand);color:var(--brand-ink);cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px rgba(180,68,108,.25)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line);font-weight:600;padding:8px 16px;font-size:14px;box-shadow:none}
+.actions{display:flex;justify-content:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:.25s;z-index:20;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.thanks{text-align:center;padding:34px 20px;background:linear-gradient(160deg,var(--blush),var(--card) 60%)}
+.thanks .art{width:140px;margin:0 auto}
+.thanks h2{margin:12px 0 6px;font-size:24px;color:var(--brand)}
+.thanks p{color:var(--muted);margin:0 0 22px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:28px}
+.adminlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}
+.adminlink:hover{color:var(--brand);border-color:var(--brand)}
+@media (max-width:380px){.scale{gap:4px}.sc>span{height:58px}.hero h1{font-size:19px}.logo{flex-basis:88px;width:88px}}
+
+/* ---------- Admin ---------- */
+.admin-wrap{max-width:1080px;margin:0 auto;padding:16px 16px 40px}
+.admin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,var(--blush),var(--lav));border-radius:24px;padding:18px}
+.admin-head h1{margin:0;font-size:20px}
+.admin-head p{margin:0;color:var(--muted);font-size:13px}
+.admin-head .lang{background:rgba(255,255,255,.75)}
+.ad-logo{width:64px;height:64px;border-radius:16px;background:#fff;padding:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.admin-wrap input,.admin-wrap select{font:inherit;font-size:14px;padding:10px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);min-width:0}
+.btn.sm{padding:9px 16px;font-size:14px;box-shadow:none}
+.btn.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600;box-shadow:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi{border-radius:20px;padding:16px}
+.kpi .v{font-size:26px;font-weight:800;line-height:1.2}
+.kpi .l{font-size:13px;color:var(--muted)}
+.admin-wrap h2{font-size:16px;margin:0 0 10px}
+.admin-wrap h3.grp{font-size:17px;margin:28px 0 0;color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;background:var(--brand-soft);color:var(--brand)}
+.barc{width:30%;min-width:90px}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 16px}
+.hrow{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 62px;gap:8px;align-items:center;margin:7px 0;font-size:13.5px}
+.note{background:var(--peach);color:var(--peach-ink);border-radius:16px;padding:10px 14px;font-size:13.5px;margin-top:16px}
+.cm{border-left:3px solid var(--s2);padding:8px 12px;margin:8px 0;background:var(--bg);border-radius:0 12px 12px 0}
+.cm small{display:block;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+.tabs button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.err{color:var(--err);font-size:14px;margin:10px 0 0}
+.pwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.pwgrid input{width:100%}
+.ph{display:none}
+.ph-row{display:flex;align-items:center;gap:14px;text-align:left;border-bottom:2px solid #b4446c;padding-bottom:8px}
+.ph-logo{width:72px;height:72px;flex:0 0 72px}
+.ph-text{flex:1}
+.ph-text p{margin:0}.ph-text h1{font-size:16px;margin:4px 0}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .noprint,#formView,.dock{display:none!important}
+  .ph{display:block;margin-bottom:12px}
+  .card,.kpi{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .admin-wrap{max-width:none;padding:0}
+  .cmlist{display:block!important}
+  .cmlist .ph{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- =================== FORM VIEW =================== -->
+<div id="formView">
+<header class="hero">
+  <div class="hero-in">
+    <div class="top">
+      <p class="org" data-en="Provincial Health Department · Kampong Chhnang" data-km="មន្ទីរសុខាភិបាលខេត្តកំពង់ឆ្នាំង"></p>
+      <button type="button" class="lang" id="langBtn" aria-label="Switch language">English</button>
+    </div>
+    <div class="hero-body">
+      <div class="hero-text">
+        <h1 data-en="ANC Colour Coding Guideline v2 &amp; Care Outside the Province — Health Center Survey" data-km="ការស្ទង់មតិមណ្ឌលសុខភាព៖ គោលការណ៍ណែនាំកូដពណ៌ (Color Coding) កំណែទី ២ និងស្ត្រីមានផ្ទៃពោះទៅសេវានៅក្រៅខេត្ត"></h1>
+        <p class="sub" data-en="Together for healthy mothers and babies in Kampong Chhnang Province" data-km="រួមគ្នាដើម្បីសុខភាពល្អរបស់ម្តាយ និងទារក នៅខេត្តកំពង់ឆ្នាំង"></p>
+      </div>
+      <img class="logo" id="heroLogo" alt="KCPH Antenatal Care Record logo" src="data:image/webp;base64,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">
+    </div>
+    <div class="pills">
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"/></svg><span data-en="Health center staff" data-km="បុគ្គលិកមណ្ឌលសុខភាព"></span></span>
+      <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-en="5–10 minutes" data-km="៥–១០ នាទី"></span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="form" novalidate autocomplete="off">
+    <div class="card notice">
+      <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <p data-en="We do not ask for your name. Results are reported by health center and operational district to plan training and support — not to assess individual staff. Please answer honestly."
+         data-km="យើងមិនសួរឈ្មោះរបស់អ្នកទេ។ លទ្ធផលនឹងរាយការណ៍តាមមណ្ឌលសុខភាព និងស្រុកប្រតិបត្តិ ដើម្បីរៀបចំការបណ្តុះបណ្តាល និងការគាំទ្រ — មិនមែនដើម្បីវាយតម្លៃបុគ្គលិកម្នាក់ៗទេ។ សូមឆ្លើយដោយស្មោះត្រង់។"></p>
+    </div>
+
+    <div class="card">
+      <p class="intro" data-en="Every health center staff member involved in ANC should complete this form once. Part 3 (pregnant women going outside the province) is answered only by the health center chief, deputy chief or the midwife in charge of ANC."
+         data-km="បុគ្គលិកមណ្ឌលសុខភាពគ្រប់រូបដែលពាក់ព័ន្ធនឹងសេវាថែទាំមុនសម្រាល សូមបំពេញទម្រង់នេះម្តង។ ផ្នែកទី ៣ (ស្ត្រីមានផ្ទៃពោះទៅសេវាក្រៅខេត្ត) ឆ្លើយដោយប្រធាន អនុប្រធានមណ្ឌលសុខភាព ឬឆ្មបទទួលបន្ទុកសេវាថែទាំមុនសម្រាលប៉ុណ្ណោះ។"></p>
+    </div>
+
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-ic t-blush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h2><span class="step" data-en="Part 1 of 4" data-km="ផ្នែកទី ១ នៃ ៤"></span><span data-en="About you and your health center" data-km="អំពីអ្នក និងមណ្ឌលសុខភាពរបស់អ្នក"></span></h2>
+      </div>
+      <div id="sec1"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-ic t-lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><circle cx="8.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h2><span class="step" data-en="Part 2 of 4" data-km="ផ្នែកទី ២ នៃ ៤"></span><span data-en="ANC colour coding guideline, version 2" data-km="គោលការណ៍ណែនាំកូដពណ៌ (Color Coding) សម្រាប់ការថែទាំមុនសម្រាល កំណែទី ២"></span></h2>
+      </div>
+      <div id="sec2"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-ic t-sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h2><span class="step" data-en="Part 3 of 4" data-km="ផ្នែកទី ៣ នៃ ៤"></span><span data-en="Pregnant women going outside Kampong Chhnang Province" data-km="ស្ត្រីមានផ្ទៃពោះទៅទទួលសេវានៅក្រៅខេត្តកំពង់ឆ្នាំង"></span></h2>
+      </div>
+      <div class="info t-lav" id="sec3Wait" data-en="Part 3 opens after you choose your role in question 1.3. It is filled in by the health center chief, deputy chief or the midwife in charge of ANC."
+           data-km="ផ្នែកទី ៣ នឹងបង្ហាញបន្ទាប់ពីអ្នកជ្រើសរើសតួនាទីក្នុងសំណួរ ១.៣។ ផ្នែកនេះបំពេញដោយប្រធាន អនុប្រធានមណ្ឌលសុខភាព ឬឆ្មបទទួលបន្ទុកសេវាថែទាំមុនសម្រាល។"></div>
+      <div class="info t-peach" id="sec3Skip" data-en="This part is answered only by the health center chief, deputy chief or the midwife in charge of ANC. Please go to Part 4."
+           data-km="ផ្នែកនេះឆ្លើយដោយប្រធាន អនុប្រធានមណ្ឌលសុខភាព ឬឆ្មបទទួលបន្ទុកសេវាថែទាំមុនសម្រាលប៉ុណ្ណោះ។ សូមបន្តទៅផ្នែកទី ៤។"></div>
+      <div id="sec3Body">
+        <p class="sec-hint" data-en="Think about the last 3 months and women living in your health center's catchment area. Approximate numbers are fine."
+           data-km="សូមគិតអំពីរយៈពេល ៣ ខែចុងក្រោយ និងស្ត្រីដែលរស់នៅក្នុងតំបន់គ្របដណ្តប់របស់មណ្ឌលសុខភាពអ្នក។ ចំនួនប្រហាក់ប្រហែលក៏បាន។"></p>
+        <div id="sec3"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-ic t-peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+        <h2><span class="step" data-en="Part 4 of 4" data-km="ផ្នែកទី ៤ នៃ ៤"></span><span data-en="Your comments" data-km="មតិយោបល់របស់អ្នក"></span></h2>
+      </div>
+      <div id="sec4"></div>
+    </section>
+
+    <input type="text" name="website" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="actions">
+      <button type="button" class="btn ghost" id="clearBtn" data-en="Clear answers" data-km="លុបចម្លើយ"></button>
+    </div>
+  </form>
+
+  <section class="card thanks" id="thanks" hidden>
+    <svg class="art" viewBox="0 0 140 110" aria-hidden="true">
+      <circle cx="70" cy="56" r="50" fill="var(--blush)"/>
+      <path d="M70 92S36 72 36 48a17 17 0 0 1 34-6 17 17 0 0 1 34 6c0 24-34 44-34 44z" fill="#e88aa0"/>
+      <path d="M56 53l10 10 18-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="20" cy="24" r="5" fill="#cbbdf2"/><circle cx="122" cy="30" r="4" fill="#9fd4bd"/><circle cx="118" cy="92" r="6" fill="#efb47c"/>
+    </svg>
+    <h2 data-en="Thank you!" data-km="សូមអរគុណ!"></h2>
+    <p data-en="Your answers have been received. They will help plan training and improve care for pregnant women in Kampong Chhnang Province."
+       data-km="ចម្លើយរបស់អ្នកត្រូវបានទទួល។ វានឹងជួយរៀបចំការបណ្តុះបណ្តាល និងកែលម្អការថែទាំស្ត្រីមានផ្ទៃពោះនៅខេត្តកំពង់ឆ្នាំង។"></p>
+    <button type="button" class="btn" id="againBtn" data-en="Submit another response" data-km="បញ្ជូនចម្លើយមួយទៀត"></button>
+  </section>
+
+  <footer>
+    <span data-en="Digital form developed by Dr. Yeap Kong · KCPH Technical Office" data-km="ទម្រង់ឌីជីថលបង្កើតដោយ វេជ្ជ. យាប គង់ · ការិយាល័យបច្ចេកទេស មន្ទីរពេទ្យខេត្តកំពង់ឆ្នាំង"></span>
+    <div style="margin-top:10px"><a href="#admin" class="adminlink" id="adminLink"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-en="Admin login" data-km="ចូលសម្រាប់អ្នកគ្រប់គ្រង"></span></a></div>
+  </footer>
+</main>
+
+<div class="dock" id="dock">
+  <div class="dock-in">
+    <div class="prog">
+      <div class="prog-txt" id="progTxt"></div>
+      <div class="track"><div class="fill" id="progFill"></div></div>
+    </div>
+    <button type="button" class="btn" id="submitBtn" data-en="Submit" data-km="បញ្ជូន"></button>
+  </div>
+</div>
+</div>
+
+<!-- =================== ADMIN VIEW (open with #admin) =================== -->
+<div id="adminView" hidden>
+  <div class="admin-wrap">
+    <div class="ph">
+      <div class="ph-row">
+        <img data-logo class="ph-logo" alt="KCPH Antenatal Care Record logo">
+        <div class="ph-text">
+          <p data-en="Provincial Health Department, Kampong Chhnang" data-km="មន្ទីរសុខាភិបាលខេត្តកំពង់ឆ្នាំង"></p>
+          <h1 data-en="Health Center Survey: ANC Colour Coding Guideline v2 and Care Outside the Province" data-km="របាយការណ៍ស្ទង់មតិមណ្ឌលសុខភាព៖ គោលការណ៍ណែនាំកូដពណ៌ កំណែទី ២ និងស្ត្រីមានផ្ទៃពោះទៅសេវាក្រៅខេត្ត"></h1>
+          <p id="phMeta"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-head noprint">
+      <img data-logo class="ad-logo" alt="KCPH Antenatal Care Record logo">
+      <div style="flex:1;min-width:200px">
+        <h1 data-en="Colour Coding v2 & Out-of-Province Survey — Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង ការស្ទង់មតិកូដពណ៌ កំណែទី ២ និងសេវាក្រៅខេត្ត"></h1>
+        <p data-en="Kampong Chhnang Province · health center staff" data-km="ខេត្តកំពង់ឆ្នាំង · បុគ្គលិកមណ្ឌលសុខភាព"></p>
+      </div>
+      <div class="row">
+        <button type="button" class="lang" id="adLangBtn">English</button>
+        <a href="#" class="btn sec sm" style="text-decoration:none" data-en="← Back to form" data-km="← ត្រឡប់ទៅទម្រង់"></a>
+      </div>
+    </div>
+
+    <div class="card noprint" id="adLogin">
+      <div class="row">
+        <input type="password" id="adKey" data-ph-en="Admin password" data-ph-km="ពាក្យសម្ងាត់អ្នកគ្រប់គ្រង" style="flex:1;min-width:180px" autocomplete="current-password">
+        <button type="button" class="btn sm" id="adLoad" data-en="Load responses" data-km="បើកមើលចម្លើយ"></button>
+      </div>
+      <p class="err" id="adErr" hidden></p>
+    </div>
+
+    <div id="adDash" hidden>
+      <div class="card noprint">
+        <div class="row">
+          <select id="adFOd"></select>
+          <span style="flex:1"></span>
+          <button type="button" class="btn sec sm" id="adRefresh" data-en="Refresh" data-km="ផ្ទុកឡើងវិញ"></button>
+          <button type="button" class="btn sec sm" id="adXlsx" data-en="Export Excel" data-km="ទាញយក Excel"></button>
+          <button type="button" class="btn sec sm" id="adPrint" data-en="Print / PDF" data-km="បោះពុម្ព / PDF"></button>
+          <button type="button" class="btn sec sm" id="adPwBtn" data-en="Change password" data-km="ប្តូរពាក្យសម្ងាត់"></button>
+          <button type="button" class="btn sec sm" id="adOut" data-en="Sign out" data-km="ចាកចេញ"></button>
+        </div>
+      </div>
+
+      <div class="card noprint t-lav" id="adPwCard" hidden>
+        <h2 data-en="Change admin password" data-km="ប្តូរពាក្យសម្ងាត់អ្នកគ្រប់គ្រង"></h2>
+        <p class="sec-hint" data-en="At least 8 characters, no spaces. The new password works immediately on every device; the old one stops working."
+           data-km="យ៉ាងតិច ៨ តួអក្សរ និងគ្មានដកឃ្លា។ ពាក្យសម្ងាត់ថ្មីប្រើបានភ្លាមៗលើគ្រប់ឧបករណ៍ ហើយពាក្យចាស់លែងប្រើបាន។"></p>
+        <div class="pwgrid">
+          <input type="password" id="adPwCur" data-ph-en="Current password" data-ph-km="ពាក្យសម្ងាត់បច្ចុប្បន្ន" autocomplete="current-password">
+          <input type="password" id="adPwNew" data-ph-en="New password" data-ph-km="ពាក្យសម្ងាត់ថ្មី" autocomplete="new-password">
+          <input type="password" id="adPwNew2" data-ph-en="Confirm new password" data-ph-km="បញ្ជាក់ពាក្យសម្ងាត់ថ្មី" autocomplete="new-password">
+        </div>
+        <p class="err" id="adPwErr" hidden></p>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn sm" id="adPwSave" data-en="Save new password" data-km="រក្សាទុកពាក្យសម្ងាត់ថ្មី"></button>
+          <button type="button" class="btn sec sm" id="adPwCancel" data-en="Cancel" data-km="បោះបង់"></button>
+        </div>
+      </div>
+
+      <div class="kpis" id="adKpis"></div>
+
+      <h3 class="grp" data-en="Part 2 · Colour coding guideline v2" data-km="ផ្នែកទី ២ · គោលការណ៍ណែនាំកូដពណ៌ កំណែទី ២"></h3>
+      <div class="card">
+        <h2 data-en="By operational district" data-km="តាមស្រុកប្រតិបត្តិ"></h2>
+        <div class="scroll"><table id="adByOd"></table></div>
+      </div>
+      <div class="card">
+        <h2><span data-en="Self-rated knowledge" data-km="ការវាយតម្លៃចំណេះដឹងដោយខ្លួនឯង"></span>
+          <span style="font-weight:500;color:var(--muted);font-size:13px" data-en="(staff who have heard of v2; 1 = not at all … 5 = very good)" data-km="(បុគ្គលិកដែលធ្លាប់ឮអំពីកំណែទី ២; ១ = មិនដឹងសោះ … ៥ = ល្អណាស់)"></span></h2>
+        <div class="scroll"><table id="adKn"></table></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2 data-en="Copy of the guideline at the health center" data-km="ច្បាប់គោលការណ៍ណែនាំនៅមណ្ឌលសុខភាព"></h2><div id="adHcCopy"></div></div>
+        <div class="card"><h2 data-en="How staff personally access it" data-km="របៀបដែលបុគ្គលិកអាចអានបានផ្ទាល់"></h2><div id="adAccess"></div></div>
+        <div class="card"><h2 data-en="Training or orientation received" data-km="ការបណ្តុះបណ្តាល ឬការណែនាំដែលបានទទួល"></h2><div id="adTrain"></div></div>
+        <div class="card"><h2 data-en="Read the guideline" data-km="ការអានគោលការណ៍ណែនាំ"></h2><div id="adRead"></div></div>
+        <div class="card"><h2 data-en="Applying colour coding in practice" data-km="ការអនុវត្តកូដពណ៌ក្នុងការងារ"></h2><div id="adApply"></div></div>
+        <div class="card"><h2 data-en="Support needed" data-km="ការគាំទ្រដែលត្រូវការ"></h2><div id="adNeeds"></div></div>
+      </div>
+
+      <h3 class="grp" data-en="Part 3 · Pregnant women going outside the province (last 3 months)" data-km="ផ្នែកទី ៣ · ស្ត្រីមានផ្ទៃពោះទៅសេវាក្រៅខេត្ត (៣ ខែចុងក្រោយ)"></h3>
+      <div class="note" data-en="One report per health center: if a health center sent more than one report, only the latest is counted."
+           data-km="របាយការណ៍មួយក្នុងមួយមណ្ឌលសុខភាព៖ ប្រសិនបើមណ្ឌលសុខភាពផ្ញើលើសពីមួយ យកតែរបាយការណ៍ចុងក្រោយប៉ុណ្ណោះ។"></div>
+      <div class="card">
+        <h2 data-en="Estimates by health center" data-km="ចំនួនប៉ាន់ស្មានតាមមណ្ឌលសុខភាព"></h2>
+        <div class="scroll"><table id="adOut3"></table></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2 data-en="Reasons (share of reporting health centers)" data-km="មូលហេតុ (ភាគរយនៃមណ្ឌលសុខភាពដែលរាយការណ៍)"></h2><div id="adReasons"></div></div>
+        <div class="card"><h2 data-en="Where they go" data-km="ទីកន្លែងដែលពួកគាត់ទៅ"></h2><div id="adDest"></div></div>
+      </div>
+
+      <div class="card">
+        <h2 data-en="Comments" data-km="មតិយោបល់"></h2>
+        <div class="tabs noprint" id="adCmTabs"></div>
+        <div id="adComments"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================== CONFIG ================== */
+const L = (en, km) => ({ en, km });
+const CONFIG = {
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbysVJlTdWyKfCCHdqadp-j78WfaADi1aWeesogktYZKK9xJW9IOM3TA-XnLp2RjXw/exec',
+  FORM_VERSION: 'ANC-CC2-v1',
+  MAX_TEXT: 400,
+  MAX_NUM: 99999,
+  DRAFT_KEY: 'anc_cc2_draft_v1',
+  LANG_KEY: 'anc_fb_lang',
+  ADMIN_KEY_STORE: 'anc_cc2_admin_key',
+  XLSX_URL: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+};
+// Health centers by administrative district (source: NSSF list of contracted health facilities, 2019 — 42 HCs).
+// Edit names here if needed; the "Other" option lets staff type a health center that is not listed.
+const HEALTH_CENTERS = [
+  [L('Kampong Chhnang City', 'ក្រុងកំពង់ឆ្នាំង'), [['Kampong Chhnang', 'កំពង់ឆ្នាំង'], ['Phsar Chhnang', 'ផ្សារឆ្នាំង']]],
+  [L('Boribo', 'ស្រុកបរិបូណ៌'), [['Chhnok Trou', 'ឆ្នុកទ្រូ'], ['Pech Changvar', 'ពេជ្រចង្វារ'], ['Phsar', 'ផ្សារ'], ['Ponley', 'ពន្លៃ'], ['Trapeang Chan', 'ត្រពាំងចាន់']]],
+  [L('Chol Kiri', 'ស្រុកជលគីរី'), [['Peam Chhkaok', 'ពាមឆ្កោក'], ['Prey Kri', 'ព្រៃគ្រី']]],
+  [L('Kampong Leaeng', 'ស្រុកកំពង់លែង'), [['Chranouk', 'ច្រណូក'], ['Kampong Hau', 'កំពង់ហាវ'], ['Pralay Meas', 'ប្រឡាយមាស'], ['Svay Rumpea', 'ស្វាយរំពារ']]],
+  [L('Kampong Tralach', 'ស្រុកកំពង់ត្រឡាច'), [['Ampil Tuek', 'អំពិលទឹក'], ['Chhuk Sa', 'ឈូកស'], ['Kampong Tralach Leu', 'កំពង់ត្រឡាចលើ'], ['Koh Thkov', 'កោះថ្កូវ'],
+    ['Sala Lek Pram', 'សាលាលេខប្រាំ'], ['Seb', 'សេប'], ['Svay', 'ស្វាយ'], ['Ta Ches', 'តាជេស']]],
+  [L("Rolea B'ier", 'ស្រុករលាប្អៀរ'), [['Chhoeung Kriv', 'ជើងគ្រាវ'], ['Krang Leav', 'ក្រាំងលាវ'], ['Pong Ro', 'ពង្រ'], ['Preah Kossamak Preah Sihanouk', 'ព្រះកុសុមៈ ព្រះសីហនុ'],
+    ['Prey Bak', 'ព្រៃបាក់'], ['Prey Khmer', 'ព្រៃខ្មែរ'], ['Prey Mul', 'ព្រៃមូល'], ['Sre Thmei', 'ស្រែថ្មី'], ['Svay Chrum', 'ស្វាយជ្រុំ']]],
+  [L('Samakki Mean Chey', 'ស្រុកសាមគ្គីមានជ័យ'), [['Krang Lvea', 'ក្រាំងល្វា'], ['Longvek', 'លង្វែក'], ['Peam', 'ពាម'], ['Svay Chuk', 'ស្វាយជុក'], ['Tbeng Khpos', 'ធ្បែងខ្ពស់'], ['Thlok Vien', 'ធ្លកវៀន']]],
+  [L('Tuek Phos', 'ស្រុកទឹកផុស'), [['Akphivoath', 'អភិវឌ្ឍន៍'], ['Chieb', 'ជៀប'], ['Kbal Tuek', 'ក្បាលទឹក'], ['Khdol', 'ក្តុល'], ['Krang Skear', 'ក្រាំងស្គារ'], ['Tang Krasang', 'តាំងក្រសាំង']]]
+];
+
+/* ================== CONTENT ================== */
+const REPORTER_ROLES = ['CHIEF', 'DEP', 'ANCIC'];
+const OPT = {
+  od: [['KC', L('Kampong Chhnang OD', 'ស្រុកប្រតិបត្តិកំពង់ឆ្នាំង')], ['KT', L('Kampong Tralach OD', 'ស្រុកប្រតិបត្តិកំពង់ត្រឡាច')], ['BB', L('Boribo OD', 'ស្រុកប្រតិបត្តិបរិបូណ៌')]],
+  role: [['CHIEF', L('Health center chief', 'ប្រធានមណ្ឌលសុខភាព')], ['DEP', L('Deputy chief', 'អនុប្រធានមណ្ឌលសុខភាព')],
+         ['ANCIC', L('Midwife in charge of ANC', 'ឆ្មបទទួលបន្ទុកសេវាថែទាំមុនសម្រាល')], ['MW', L('Midwife', 'ឆ្មប')],
+         ['NU', L('Nurse', 'គិលានុបដ្ឋាក-យិកា')], ['MD', L('Doctor / medical assistant', 'វេជ្ជបណ្ឌិត / គ្រូពេទ្យមធ្យម')], ['OT', L('Other', 'ផ្សេងៗ')]],
+  exp: [['E1', L('< 2 years', 'តិចជាង ២ ឆ្នាំ')], ['E2', L('2–5 years', '២–៥ ឆ្នាំ')], ['E3', L('6–10 years', '៦–១០ ឆ្នាំ')], ['E4', L('> 10 years', 'លើសពី ១០ ឆ្នាំ')]],
+  heard: [['Y', L('Yes', 'បាទ/ចាស ធ្លាប់')], ['N', L('No', 'មិនធ្លាប់')]],
+  hccopy: [['HARD', L('Yes – hard copy only', 'មាន – ច្បាប់ក្រដាសប៉ុណ្ណោះ')], ['ELEC', L('Yes – electronic copy only', 'មាន – ច្បាប់អេឡិចត្រូនិចប៉ុណ្ណោះ')],
+           ['BOTH', L('Yes – both hard and electronic copy', 'មាន – ទាំងច្បាប់ក្រដាស និងអេឡិចត្រូនិច')], ['NONE', L('No copy', 'គ្មាន')], ['DK', L("Don't know", 'មិនដឹង')]],
+  access: [['OWNHARD', L('My own hard copy', 'ច្បាប់ក្រដាសផ្ទាល់ខ្លួន')], ['PHONE', L('Electronic copy on my phone', 'ច្បាប់អេឡិចត្រូនិចនៅលើទូរស័ព្ទរបស់ខ្ញុំ')],
+           ['COMP', L('Electronic copy on a computer', 'ច្បាប់អេឡិចត្រូនិចនៅលើកុំព្យូទ័រ')], ['SHARED', L("The health center's shared copy", 'ច្បាប់រួមរបស់មណ្ឌលសុខភាព')],
+           ['NOACC', L('I have no access', 'ខ្ញុំមិនអាចរកអានបាន')]],
+  read: [['FULL', L('Yes – all of it', 'បាទ/ចាស – អានទាំងស្រុង')], ['PART', L('Yes – part of it', 'បាទ/ចាស – អានខ្លះ')], ['NO', L('Not yet', 'មិនទាន់')]],
+  train: [['FORMAL', L('Yes – formal training', 'បាទ/ចាស – វគ្គបណ្តុះបណ្តាលផ្លូវការ')], ['BRIEF', L('Yes – short briefing or orientation (e.g. at a meeting)', 'បាទ/ចាស – ការណែនាំខ្លី (ឧ. ក្នុងកិច្ចប្រជុំ)')],
+          ['SELF', L('No – self-study only', 'ទេ – រៀនដោយខ្លួនឯងប៉ុណ្ណោះ')], ['NONE', L('No training or orientation', 'មិនបានទទួលការបណ្តុះបណ្តាល ឬការណែនាំ')]],
+  apply: [['ALWAYS', L('Yes – for every pregnant woman', 'បាទ/ចាស – សម្រាប់ស្ត្រីមានផ្ទៃពោះគ្រប់រូប')], ['SOME', L('Sometimes', 'ពេលខ្លះ')], ['NOTYET', L('Not yet', 'មិនទាន់')]],
+  needs: [['TRAIN', L('Training on version 2', 'ការបណ្តុះបណ្តាលលើកំណែទី ២')], ['HARD', L('Hard copy of the guideline', 'ច្បាប់ក្រដាសនៃគោលការណ៍ណែនាំ')],
+          ['ELEC', L('Electronic copy (PDF for phone)', 'ច្បាប់អេឡិចត្រូនិច (PDF សម្រាប់ទូរស័ព្ទ)')], ['POSTER', L('Wall poster or job aid', 'ផ្ទាំងរូបភាព ឬឯកសារជំនួយការងារ')],
+          ['SUPV', L('Supportive supervision / mentoring', 'ការត្រួតពិនិត្យគាំទ្រ / ការណែនាំបង្ហាត់')], ['CLAR', L('Clarification of unclear parts', 'ការពន្យល់ផ្នែកដែលមិនច្បាស់')],
+          ['SUPPLY', L('Colour stickers, forms or supplies', 'ស្ទីគ័រពណ៌ ទម្រង់ ឬសម្ភារៈ')], ['NOTHING', L('Nothing needed', 'មិនត្រូវការអ្វីទេ')]],
+  osrc: [['REG', L('ANC register / records', 'សៀវភៅចុះបញ្ជី / កំណត់ត្រាថែទាំមុនសម្រាល')], ['VHSG', L('Reports from VHSG / community', 'របាយការណ៍ពីក្រុមគាំទ្រសុខភាពភូមិ / សហគមន៍')],
+         ['EST', L('My own estimate', 'ការប៉ាន់ស្មានរបស់ខ្ញុំ')]],
+  odest: [['PPPUB', L('Phnom Penh – public national hospitals', 'ភ្នំពេញ – មន្ទីរពេទ្យជាតិរបស់រដ្ឋ')], ['PPPRIV', L('Phnom Penh – private hospitals or clinics', 'ភ្នំពេញ – មន្ទីរពេទ្យ ឬគ្លីនិកឯកជន')],
+          ['KSP', L('Kampong Speu', 'កំពង់ស្ពឺ')], ['PUR', L('Pursat', 'ពោធិ៍សាត់')], ['KTH', L('Kampong Thom', 'កំពង់ធំ')], ['KDL', L('Kandal', 'កណ្តាល')],
+          ['OTHP', L('Other province', 'ខេត្តផ្សេងទៀត')], ['DK', L("Don't know", 'មិនដឹង')]],
+  oreason: [['QUAL', L('Believe care quality is better there', 'ជឿថាគុណភាពសេវានៅទីនោះល្អជាង')], ['SPEC', L('Want a specialist / obstetrician', 'ចង់ជួបគ្រូពេទ្យឯកទេសសម្ភព')],
+            ['TEST', L('Ultrasound or tests not available locally', 'គ្មានអេកូ ឬតេស្តនៅក្នុងតំបន់')], ['RISK', L('High-risk pregnancy or previous caesarean / complication', 'ផ្ទៃពោះហានិភ័យខ្ពស់ ឬធ្លាប់វះកាត់ / មានផលវិបាកពីមុន')],
+            ['REF', L('Referred by a health facility', 'ត្រូវបានបញ្ជូនដោយមូលដ្ឋានសុខាភិបាល')], ['FAM', L('Family or relatives live there', 'គ្រួសារ ឬសាច់ញាតិរស់នៅទីនោះ')],
+            ['WORK', L('She works there (e.g. factory or migrant work)', 'គាត់ធ្វើការនៅទីនោះ (ឧ. រោងចក្រ ឬចំណាកស្រុក)')], ['NEAR', L('Closer or easier to travel to', 'ជិតជាង ឬធ្វើដំណើរងាយជាង')],
+            ['PRIV', L('Prefer private care', 'ចូលចិត្តសេវាឯកជន')], ['TRUST', L('Low trust in local services', 'ទំនុកចិត្តទាបលើសេវាក្នុងតំបន់')],
+            ['ATT', L('Staff attitude or long waiting time locally', 'អាកប្បកិរិយាបុគ្គលិក ឬរង់ចាំយូរនៅក្នុងតំបន់')], ['COST', L('Cost (cheaper there or covered by insurance / NSSF)', 'ចំណាយ (ថោកជាង ឬមានធានារ៉ាប់រង / ប.ស.ស.)')],
+            ['OTH', L('Other reason', 'មូលហេតុផ្សេងទៀត')]]
+};
+const SCALE = [L('Not at all', 'មិនដឹងសោះ'), L('A little', 'ដឹងបន្តិច'), L('Moderate', 'មធ្យម'), L('Good', 'ល្អ'), L('Very good', 'ល្អណាស់')];
+const KN = [
+  ['KN1', L('The purpose of colour coding and what each colour means', 'គោលបំណងនៃកូដពណ៌ និងអត្ថន័យនៃពណ៌នីមួយៗ')],
+  ['KN2', L('How to assess a pregnant woman and assign the correct colour', 'របៀបពិនិត្យស្ត្រីមានផ្ទៃពោះ និងកំណត់ពណ៌ឲ្យបានត្រឹមត្រូវ')],
+  ['KN3', L('Actions, follow-up and referral needed for each colour', 'សកម្មភាព ការតាមដាន និងការបញ្ជូនសម្រាប់ពណ៌នីមួយៗ')],
+  ['KN4', L('How to record the colour in ANC records and registers', 'របៀបកត់ត្រាពណ៌ក្នុងកំណត់ត្រា និងសៀវភៅចុះបញ្ជីថែទាំមុនសម្រាល')],
+  ['KN5', L('What changed from the previous version', 'ចំណុចដែលបានផ្លាស់ប្តូរពីកំណែមុន')]
+];
+
+const heardY = s => s.heard === 'Y';
+const isReporter = s => REPORTER_ROLES.includes(s.role);
+const Q = [
+  { sec: 'sec1', id: 'od', type: 'radio', label: L('1.1 Operational district', '១.១ ស្រុកប្រតិបត្តិ'), opts: OPT.od },
+  { sec: 'sec1', id: 'hc', type: 'select', label: L('1.2 Your health center', '១.២ មណ្ឌលសុខភាពរបស់អ្នក'),
+    hint: L('Choose from the list (grouped by district). If it is not listed, choose “Other”.', 'សូមជ្រើសរើសពីបញ្ជី (តាមស្រុក)។ បើមិនមានក្នុងបញ្ជី សូមជ្រើស «ផ្សេងទៀត»។') },
+  { sec: 'sec1', id: 'hcx', type: 'text', show: s => s.hc === 'OTHER', label: L('Write the name of your health center', 'សូមសរសេរឈ្មោះមណ្ឌលសុខភាពរបស់អ្នក') },
+  { sec: 'sec1', id: 'role', type: 'radio', label: L('1.3 Your role', '១.៣ តួនាទីរបស់អ្នក'), opts: OPT.role },
+  { sec: 'sec1', id: 'exp', type: 'radio', label: L('1.4 Years of work in ANC / maternal health', '១.៤ បទពិសោធន៍ការងារថែទាំមុនសម្រាល / សុខភាពមាតា'), opts: OPT.exp },
+
+  { sec: 'sec2', id: 'heard', type: 'radio', label: L('2.1 Have you heard about the new ANC colour coding guideline, version 2?', '២.១ តើអ្នកធ្លាប់ឮអំពីគោលការណ៍ណែនាំកូដពណ៌ (Color Coding) ថ្មីសម្រាប់ការថែទាំមុនសម្រាល កំណែទី ២ ដែរឬទេ?'), opts: OPT.heard },
+  { sec: 'sec2', id: 'hccopy', type: 'radio', label: L('2.2 Does your health center have a copy of the version 2 guideline?', '២.២ តើមណ្ឌលសុខភាពរបស់អ្នកមានច្បាប់គោលការណ៍ណែនាំកំណែទី ២ ដែរឬទេ?'), opts: OPT.hccopy },
+  { sec: 'sec2', id: 'access', type: 'check', show: heardY, exclusive: 'NOACC', label: L('2.3 How can you personally read the guideline? (choose all that apply)', '២.៣ តើអ្នកអាចអានគោលការណ៍ណែនាំនេះតាមរបៀបណា? (ជ្រើសរើសបានច្រើន)'), opts: OPT.access },
+  { sec: 'sec2', id: 'read', type: 'radio', show: heardY, label: L('2.4 Have you read the version 2 guideline?', '២.៤ តើអ្នកបានអានគោលការណ៍ណែនាំកំណែទី ២ ហើយឬនៅ?'), opts: OPT.read },
+  { sec: 'sec2', id: 'train', type: 'radio', show: heardY, label: L('2.5 Have you received training or orientation on version 2?', '២.៥ តើអ្នកបានទទួលការបណ្តុះបណ្តាល ឬការណែនាំអំពីកំណែទី ២ ដែរឬទេ?'), opts: OPT.train },
+  { sec: 'sec2', id: 'knhead', type: 'head', show: heardY, label: L('2.6 How well do you know the following parts of version 2?', '២.៦ តើអ្នកដឹងច្បាស់កម្រិតណាអំពីចំណុចខាងក្រោមនៃកំណែទី ២?') },
+  ...KN.map(([id, l]) => ({ sec: 'sec2', id, type: 'scale', show: heardY, label: l })),
+  { sec: 'sec2', id: 'apply', type: 'radio', show: heardY, label: L('2.7 Are you using the version 2 colour coding with pregnant women now?', '២.៧ តើបច្ចុប្បន្នអ្នកកំពុងប្រើកូដពណ៌កំណែទី ២ ជាមួយស្ត្រីមានផ្ទៃពោះដែរឬទេ?'), opts: OPT.apply },
+  { sec: 'sec2', id: 'needs', type: 'check', opt: true, exclusive: 'NOTHING', label: L('2.8 What support do you need to use the guideline well? (optional, choose all that apply)', '២.៨ តើអ្នកត្រូវការការគាំទ្រអ្វីខ្លះ ដើម្បីប្រើគោលការណ៍ណែនាំនេះបានល្អ? (មិនតម្រូវ ជ្រើសរើសបានច្រើន)'), opts: OPT.needs },
+
+  { sec: 'sec3', id: 'oanc', type: 'number', show: isReporter, label: L('3.1 About how many pregnant women from your catchment area went to health facilities OUTSIDE Kampong Chhnang Province for ANC in the last 3 months?', '៣.១ ក្នុងរយៈពេល ៣ ខែចុងក្រោយ តើមានស្ត្រីមានផ្ទៃពោះក្នុងតំបន់របស់អ្នកប្រហែលប៉ុន្មាននាក់ ដែលបានទៅទទួលសេវាថែទាំមុនសម្រាលនៅមូលដ្ឋានសុខាភិបាលក្រៅខេត្តកំពង់ឆ្នាំង?') },
+  { sec: 'sec3', id: 'odel', type: 'number', show: isReporter, label: L('3.2 About how many went OUTSIDE the province to deliver in the last 3 months?', '៣.២ ក្នុងរយៈពេល ៣ ខែចុងក្រោយ តើមានប្រហែលប៉ុន្មាននាក់ ដែលបានទៅសម្រាលកូននៅក្រៅខេត្ត?') },
+  { sec: 'sec3', id: 'oseen', type: 'number', show: isReporter, opt: true, label: L('3.3 For comparison: about how many pregnant women started ANC (ANC1) at your health center in the same 3 months? (optional)', '៣.៣ សម្រាប់ប្រៀបធៀប៖ តើមានស្ត្រីមានផ្ទៃពោះប្រហែលប៉ុន្មាននាក់ ដែលចាប់ផ្តើមថែទាំមុនសម្រាល (ANC1) នៅមណ្ឌលសុខភាពរបស់អ្នក ក្នុងរយៈពេល ៣ ខែដដែល? (មិនតម្រូវ)') },
+  { sec: 'sec3', id: 'osrc', type: 'radio', show: isReporter, label: L('3.4 Where do these numbers come from?', '៣.៤ តើចំនួនទាំងនេះបានមកពីណា?'), opts: OPT.osrc },
+  { sec: 'sec3', id: 'odest', type: 'check', show: isReporter, exclusive: 'DK', label: L('3.5 Where do they mostly go? (choose all that apply)', '៣.៥ តើពួកគាត់ភាគច្រើនទៅណា? (ជ្រើសរើសបានច្រើន)'), opts: OPT.odest },
+  { sec: 'sec3', id: 'oreason', type: 'check', show: isReporter, label: L('3.6 What are the main reasons? (choose all that apply)', '៣.៦ តើមូលហេតុចម្បងមានអ្វីខ្លះ? (ជ្រើសរើសបានច្រើន)'), opts: OPT.oreason },
+  { sec: 'sec3', id: 'oreasonx', type: 'text', show: s => isReporter(s) && (s.oreason || []).includes('OTH'), label: L('3.7 Please describe the other reason', '៣.៧ សូមរៀបរាប់មូលហេតុផ្សេងទៀត') },
+  { sec: 'sec3', id: 'okeep', type: 'textarea', show: isReporter, opt: true, label: L('3.8 What would help more women use ANC and delivery services in Kampong Chhnang? (optional)', '៣.៨ តើអ្វីខ្លះអាចជួយឲ្យស្ត្រីកាន់តែច្រើនប្រើសេវាថែទាំមុនសម្រាល និងសម្រាលកូននៅខេត្តកំពង់ឆ្នាំង? (មិនតម្រូវ)') },
+
+  { sec: 'sec4', id: 'cmt', type: 'textarea', opt: true, label: L('4.1 Any other comments or suggestions? (optional — please do not write anyone\'s name)', '៤.១ មតិយោបល់ ឬសំណូមពរផ្សេងទៀត? (មិនតម្រូវ — សូមកុំសរសេរឈ្មោះបុគ្គល)') }
+];
+const QMAP = Object.fromEntries(Q.map(q => [q.id, q]));
+
+const MSG = {
+  missing: L('Please answer the {n} highlighted question(s).', 'សូមឆ្លើយសំណួរដែលបានគូសបញ្ជាក់ ចំនួន {n}។'),
+  badNum: L('Please enter a whole number, or tick “Don\'t know”.', 'សូមបញ្ចូលចំនួនគត់ ឬចុច «មិនដឹង»។'),
+  fail: L('Could not submit. Please check your internet connection and try again. Your answers are kept on this device.', 'មិនអាចបញ្ជូនបានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។ ចម្លើយរបស់អ្នកនៅតែរក្សាទុកនៅលើឧបករណ៍នេះ។'),
+  noServer: L('This form is not connected to the server yet.', 'ទម្រង់នេះមិនទាន់ភ្ជាប់ទៅម៉ាស៊ីនមេនៅឡើយទេ។'),
+  restored: L('Your unfinished answers were restored.', 'ចម្លើយដែលមិនទាន់បញ្ចប់របស់អ្នកត្រូវបានស្តារឡើងវិញ។'),
+  sending: L('Sending…', 'កំពុងបញ្ជូន…'),
+  progress: L('{a} of {b} answered', 'បានឆ្លើយ {a} ក្នុងចំណោម {b}'),
+  confirmClear: L('Clear all answers on this form?', 'លុបចម្លើយទាំងអស់នៅលើទម្រង់នេះ?'),
+  dk: L("Don't know", 'មិនដឹង'), women: L('women', 'នាក់'),
+  notHeard: L('Thank you. Please continue with question 2.8.', 'សូមអរគុណ។ សូមបន្តទៅសំណួរ ២.៨។')
+};
+
+/* ================== HELPERS ================== */
+let lang = 'km';
+try { lang = localStorage.getItem(CONFIG.LANG_KEY) === 'en' ? 'en' : 'km'; } catch (e) {}
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const t = l => l[lang];
+const MOUTH = { 1: 'M8 17 Q12 13 16 17', 2: 'M8.5 16.3 Q12 14.6 15.5 16.3', 3: 'M8.5 15.5 H15.5', 4: 'M8.5 14.5 Q12 17.2 15.5 14.5', 5: 'M7.5 14 Q12 19.5 16.5 14' };
+const face = v => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="${MOUTH[v]}"/></svg>`;
+
+function tx(tag, l, cls) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.dataset.en = l.en; e.dataset.km = l.km;
+  e.textContent = l[lang];
+  return e;
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function choiceGroup(name, opts, type) {
+  const box = el('div', 'chips');
+  box.setAttribute('role', type === 'radio' ? 'radiogroup' : 'group');
+  opts.forEach(([v, l]) => {
+    const lab = el('label', 'chip');
+    const inp = document.createElement('input');
+    inp.type = type; inp.name = name; inp.value = v;
+    lab.append(inp, tx('span', l));
+    box.append(lab);
+  });
+  return box;
+}
+let toastTimer;
+function toast(msg) {
+  const e = $('#toast'); e.textContent = msg; e.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove('show'), 4200);
+}
+
+/* ================== BUILD FORM ================== */
+function build() {
+  Q.forEach(q => {
+    const box = $('#' + q.sec);
+    if (q.type === 'head') {
+      const w = el('div'); w.id = 'f-' + q.id;
+      w.append(tx('p', q.label, 'subhead'));
+      const lg = el('div', 'legend');
+      SCALE.forEach((s, i) => {
+        const it = el('span', 'lg'); it.style.setProperty('--c', `var(--s${i + 1})`);
+        it.innerHTML = face(i + 1); it.append(el('b', '', String(i + 1)), tx('span', s)); lg.append(it);
+      });
+      w.append(lg); box.append(w); return;
+    }
+    const f = el('div', 'field'); f.id = 'f-' + q.id;
+    if (q.type === 'scale') {
+      const p = el('p', 'qtext'); p.append(el('span', 'qnum', q.id), tx('span', q.label)); f.append(p);
+      const sc = el('div', 'scale'); sc.setAttribute('role', 'radiogroup');
+      ['1', '2', '3', '4', '5'].forEach(v => {
+        const lab = el('label', 'sc'); lab.dataset.v = v;
+        const inp = document.createElement('input'); inp.type = 'radio'; inp.name = q.id; inp.value = v;
+        inp.setAttribute('aria-label', v + ' – ' + SCALE[+v - 1].en + ' / ' + SCALE[+v - 1].km);
+        const span = el('span'); span.innerHTML = face(+v) + `<span>${v}</span>`;
+        lab.append(inp, span); sc.append(lab);
+      });
+      const cap = el('p', 'cap'); cap.id = 'cap-' + q.id;
+      f.append(sc, cap); box.append(f); return;
+    }
+    const lab = tx(q.type === 'text' || q.type === 'textarea' || q.type === 'number' ? 'label' : 'p', q.label, 'qlabel');
+    lab.style.display = 'block';
+    f.append(lab);
+    if (q.hint) f.append(tx('p', q.hint, 'hint'));
+    if (q.type === 'radio' || q.type === 'check') f.append(choiceGroup(q.id, q.opts, q.type === 'radio' ? 'radio' : 'checkbox'));
+    if (q.type === 'text') {
+      const i = document.createElement('input'); i.type = 'text'; i.className = 'tin'; i.id = q.id; i.name = q.id; i.maxLength = 80;
+      lab.htmlFor = q.id; f.append(i);
+    }
+    if (q.type === 'select') {
+      const sel = document.createElement('select'); sel.className = 'tin'; sel.id = q.id; sel.name = q.id;
+      lab.htmlFor = q.id; f.append(sel); fillHcSelect(sel);
+    }
+    if (q.type === 'textarea') {
+      const ta = document.createElement('textarea'); ta.id = q.id; ta.name = q.id; ta.rows = 4; ta.maxLength = CONFIG.MAX_TEXT;
+      const cnt = el('div', 'count'); cnt.id = 'cnt-' + q.id; cnt.textContent = '0/' + CONFIG.MAX_TEXT;
+      lab.htmlFor = q.id; f.append(ta, cnt);
+    }
+    if (q.type === 'number') {
+      const r = el('div', 'numrow');
+      const i = document.createElement('input'); i.type = 'text'; i.inputMode = 'numeric'; i.className = 'nin'; i.id = q.id; i.name = q.id; i.maxLength = 5;
+      lab.htmlFor = q.id;
+      const u = tx('span', MSG.women, 'unit');
+      const dk = el('label', 'chip'); const ci = document.createElement('input'); ci.type = 'checkbox'; ci.id = q.id + '_dk'; ci.name = q.id + '_dk';
+      dk.append(ci, tx('span', MSG.dk));
+      r.append(i, u, dk); f.append(r);
+    }
+    box.append(f);
+  });
+  const note = tx('div', MSG.notHeard, 'info t-lav'); note.id = 'notHeard'; note.hidden = true;
+  $('#f-heard').after(note);
+}
+
+const PICK = L('— Choose your health center —', '— ជ្រើសរើសមណ្ឌលសុខភាព —');
+const OTHER_HC = L('Other — not in the list', 'ផ្សេងទៀត — មិនមានក្នុងបញ្ជី');
+function fillHcSelect(sel) {
+  sel = sel || $('#hc'); if (!sel) return;
+  const cur = sel.value, e = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  sel.innerHTML = `<option value="">${e(t(PICK))}</option>` +
+    HEALTH_CENTERS.map(([d, list]) => `<optgroup label="${e(t(d))}">` +
+      list.map(([en, km]) => `<option value="${e(en + ' Health Center')}">${e(lang === 'km' ? 'មណ្ឌលសុខភាព' + km : en + ' Health Center')}</option>`).join('') + '</optgroup>').join('') +
+    `<option value="OTHER">${e(t(OTHER_HC))}</option>`;
+  sel.value = cur;
+}
+
+/* ================== STATE ================== */
+function val(name) { const i = $(`input[name="${name}"]:checked`); return i ? i.value : ''; }
+function getState() {
+  const s = {};
+  Q.forEach(q => {
+    if (q.type === 'radio' || q.type === 'scale') s[q.id] = val(q.id);
+    else if (q.type === 'check') s[q.id] = $$(`input[name="${q.id}"]:checked`).map(i => i.value);
+    else if (q.type === 'text' || q.type === 'textarea' || q.type === 'select') s[q.id] = $('#' + q.id).value.trim();
+    else if (q.type === 'number') s[q.id] = $('#' + q.id + '_dk').checked ? 'DK' : $('#' + q.id).value.trim();
+  });
+  return s;
+}
+function setState(s) {
+  const check = (n, v) => { const i = $(`input[name="${n}"][value="${v}"]`); if (i) i.checked = true; };
+  Q.forEach(q => {
+    const v = s[q.id]; if (v == null || v === '') return;
+    if (q.type === 'radio' || q.type === 'scale') check(q.id, v);
+    else if (q.type === 'check') (Array.isArray(v) ? v : []).forEach(x => check(q.id, x));
+    else if (q.type === 'text' || q.type === 'textarea' || q.type === 'select') { $('#' + q.id).value = v; if (q.type === 'textarea') counter(q.id); }
+    else if (q.type === 'number') { if (v === 'DK') $('#' + q.id + '_dk').checked = true; else $('#' + q.id).value = v; }
+  });
+}
+const isVisible = (q, s) => !q.show || q.show(s);
+const needs = (q, s) => q.type !== 'head' && !q.opt && isVisible(q, s);
+const validNum = v => v === 'DK' || /^\d{1,5}$/.test(v);
+function isAnswered(q, s) {
+  const v = s[q.id];
+  if (q.type === 'check') return (v || []).length > 0;
+  if (q.type === 'number') return validNum(v || '');
+  return !!v;
+}
+const requiredList = s => Q.filter(q => needs(q, s));
+const missingList = s => requiredList(s).filter(q => !isAnswered(q, s)).map(q => q.id);
+
+function applyVisibility() {
+  const s = getState();
+  Q.forEach(q => { const f = $('#f-' + q.id); if (f) f.hidden = !isVisible(q, s); });
+  $('#notHeard').hidden = s.heard !== 'N';
+  const rep = isReporter(s);
+  $('#sec3Body').hidden = !rep;
+  $('#sec3Skip').hidden = rep || !s.role;
+  $('#sec3Wait').hidden = !!s.role;
+  ['oanc', 'odel', 'oseen'].forEach(id => { $('#' + id).disabled = $('#' + id + '_dk').checked; });
+}
+function caption(id) {
+  const v = val(id), c = $('#cap-' + id);
+  if (c) c.textContent = v ? v + ' — ' + t(SCALE[+v - 1]) : '';
+}
+function counter(id) { const c = $('#cnt-' + id); if (c) c.textContent = $('#' + id).value.length + '/' + CONFIG.MAX_TEXT; }
+function progress() {
+  const s = getState(), req = requiredList(s), a = req.filter(q => isAnswered(q, s)).length;
+  $('#progTxt').textContent = t(MSG.progress).replace('{a}', a).replace('{b}', req.length);
+  $('#progFill').style.width = (req.length ? a / req.length * 100 : 0) + '%';
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  $$('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
+  $$('[data-ph-en]').forEach(e => { e.placeholder = e.dataset['ph' + (lang === 'km' ? 'Km' : 'En')]; });
+  $$('#langBtn,#adLangBtn').forEach(b => { b.textContent = lang === 'km' ? 'English' : 'ខ្មែរ'; });
+  KN.forEach(([id]) => caption(id));
+  fillHcSelect();
+  progress();
+  if (typeof adLoaded !== 'undefined' && adLoaded) { adFilters(); adRender(); }
+  try { localStorage.setItem(CONFIG.LANG_KEY, lang); } catch (e) {}
+}
+
+let draftTimer;
+function saveDraft() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => { try { localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify(getState())); } catch (e) {} }, 300);
+}
+function clearDraft() { try { localStorage.removeItem(CONFIG.DRAFT_KEY); } catch (e) {} }
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(CONFIG.DRAFT_KEY); if (!raw) return;
+    const s = JSON.parse(raw);
+    if (Object.values(s).some(v => Array.isArray(v) ? v.length : v)) { setState(s); toast(t(MSG.restored)); }
+  } catch (e) {}
+}
+
+/* UTF-8 → base64url (keeps Khmer text short enough for a GET request) */
+function b64url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const serverReady = () => CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('PASTE_') !== 0;
+
+async function submit() {
+  const s = getState();
+  $$('.missing').forEach(e => e.classList.remove('missing'));
+  const missing = missingList(s);
+  if (missing.length) {
+    missing.forEach(id => $('#f-' + id).classList.add('missing'));
+    $('#f-' + missing[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const badNum = missing.some(id => QMAP[id].type === 'number' && s[id]);
+    toast(badNum ? t(MSG.badNum) : t(MSG.missing).replace('{n}', missing.length));
+    return;
+  }
+  if (!serverReady()) { toast(t(MSG.noServer)); return; }
+  const payload = { v: CONFIG.FORM_VERSION, lang, hp: $('#hp').value };
+  Q.forEach(q => { if (q.type !== 'head' && isVisible(q, s)) payload[q.id] = s[q.id]; });
+  if (s.hc === 'OTHER') payload.hc = s.hcx;
+  delete payload.hcx;
+  const btn = $('#submitBtn');
+  btn.disabled = true; btn.textContent = t(MSG.sending);
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
+    const res = await fetch(CONFIG.GAS_URL + '?action=submit&p=' + b64url(JSON.stringify(payload)), { method: 'GET', signal: ctrl.signal });
+    clearTimeout(timer);
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'Server error');
+    clearDraft();
+    $('#form').hidden = true; $('#dock').hidden = true; $('#thanks').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    console.error(err); toast(t(MSG.fail));
+  } finally { btn.disabled = false; btn.textContent = btn.dataset[lang]; }
+}
+function resetForm() {
+  $('#form').reset();
+  Q.forEach(q => { if (q.type === 'textarea') counter(q.id); });
+  KN.forEach(([id]) => caption(id));
+  $$('.missing').forEach(e => e.classList.remove('missing'));
+  clearDraft(); applyVisibility(); progress();
+}
+
+/* ================== ADMIN DASHBOARD ================== */
+const H = { date: 'Date', od: 'Operational district', hc: 'Health center', role: 'Role', heard: 'Heard of guideline v2', hccopy: 'HC copy of guideline',
+  access: 'Personal access', read: 'Read the guideline', train: 'Training received', apply: 'Applying in practice', needs: 'Support needed',
+  rep: 'Reports outflow', oanc: 'Out-of-province ANC (3 months)', odel: 'Out-of-province delivery (3 months)', oseen: 'ANC1 at HC (3 months)',
+  osrc: 'Source of numbers', odest: 'Destinations', oreason: 'Reasons', oreasonx: 'Other reason', okeep: 'Ideas to keep women in province', cmt: 'Comments' };
+const AD = {
+  load: L('Load responses', 'បើកមើលចម្លើយ'), loading: L('Loading…', 'កំពុងផ្ទុក…'),
+  wrongKey: L('Wrong admin password.', 'ពាក្យសម្ងាត់មិនត្រឹមត្រូវ។'), loadFail: L('Could not load data: ', 'មិនអាចផ្ទុកទិន្នន័យបានទេ៖ '),
+  noServer: L('The dashboard is not connected to the server.', 'ផ្ទាំងគ្រប់គ្រងមិនទាន់ភ្ជាប់ទៅម៉ាស៊ីនមេ។'),
+  allOd: L('All operational districts', 'គ្រប់ស្រុកប្រតិបត្តិ'),
+  kResp: L('Staff responses', 'ចម្លើយបុគ្គលិក'), kHc: L('Health centers responding', 'មណ្ឌលសុខភាពដែលបានឆ្លើយ'),
+  kHeard: L('Heard of version 2', 'ធ្លាប់ឮអំពីកំណែទី ២'), kCopy: L('Say their HC has a copy', 'និយាយថាមណ្ឌលសុខភាពមានច្បាប់'),
+  kTrain: L('Trained or oriented', 'បានទទួលការបណ្តុះបណ្តាល ឬការណែនាំ'), kKn: L('Mean self-rated knowledge (/5)', 'ចំណេះដឹងមធ្យម (/៥)'),
+  kOut: L('Went outside the province (3 months)', 'ទៅសេវាក្រៅខេត្ត (៣ ខែ)'), ancShort: L('ANC', 'ថែទាំ'), delShort: L('delivery', 'សម្រាល'),
+  thOd: L('Operational district', 'ស្រុកប្រតិបត្តិ'), thResp: L('Responses', 'ចម្លើយ'), thHeard: L('% heard of v2', '% ធ្លាប់ឮ'),
+  thCopy: L('% HC copy', '% មានច្បាប់'), thTrain: L('% trained', '% បានបណ្តុះបណ្តាល'), thApply: L('% applying', '% កំពុងអនុវត្ត'), thKn: L('Knowledge /5', 'ចំណេះដឹង /៥'),
+  thItem: L('Item', 'ចំណុច'), thN: L('n', 'ចំនួន'), thMean: L('Mean', 'មធ្យម'), thGood: L('% good (4–5)', '% ល្អ (៤–៥)'),
+  thHcName: L('Health center', 'មណ្ឌលសុខភាព'), thDate: L('Date', 'កាលបរិច្ឆេទ'), thOanc: L('ANC outside', 'ថែទាំក្រៅខេត្ត'), thOdel: L('Delivery outside', 'សម្រាលក្រៅខេត្ត'),
+  thSeen: L('ANC1 at HC', 'ANC1 នៅមណ្ឌល'), thShare: L('ANC outside / ANC1', 'ក្រៅខេត្ត / ANC1'), thSrc: L('Source', 'ប្រភព'), total: L('Total', 'សរុប'),
+  noData: L('No data', 'គ្មានទិន្នន័យ'), noComments: L('No comments', 'គ្មានមតិយោបល់'), noReports: L('No health center has reported yet.', 'មិនទាន់មានមណ្ឌលសុខភាពណារាយការណ៍នៅឡើយ។'),
+  generated: L('Generated', 'កាលបរិច្ឆេទ'), responses: L('responses', 'ចម្លើយ'), hcs: L('health centers', 'មណ្ឌលសុខភាព'),
+  cmIdeas: L('Ideas to keep women in the province', 'គំនិតជួយឲ្យស្ត្រីប្រើសេវាក្នុងខេត្ត'), cmOther: L('Other reasons', 'មូលហេតុផ្សេងទៀត'), cmGen: L('Comments', 'មតិយោបល់'),
+  xlsxFail: L('Could not load the Excel library. Check your connection.', 'មិនអាចផ្ទុកកម្មវិធី Excel បានទេ។ សូមពិនិត្យអ៊ីនធឺណិត។'),
+  pwShort: L('The new password must be 8–64 characters with no spaces.', 'ពាក្យសម្ងាត់ថ្មីត្រូវមាន ៨–៦៤ តួអក្សរ និងគ្មានដកឃ្លា។'),
+  pwMismatch: L('The two new passwords do not match.', 'ពាក្យសម្ងាត់ថ្មីទាំងពីរមិនដូចគ្នា។'),
+  pwSame: L('The new password must be different from the current one.', 'ពាក្យសម្ងាត់ថ្មីត្រូវខុសពីពាក្យសម្ងាត់បច្ចុប្បន្ន។'),
+  pwWrong: L('The current password is wrong.', 'ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវ។'),
+  pwFail: L('Could not change the password: ', 'មិនអាចប្តូរពាក្យសម្ងាត់បានទេ៖ '),
+  pwDone: L('Password changed. Use the new password from now on.', 'បានប្តូរពាក្យសម្ងាត់។ សូមប្រើពាក្យសម្ងាត់ថ្មីចាប់ពីពេលនេះ។'),
+  saving: L('Saving…', 'កំពុងរក្សាទុក…')
+};
+const KN_COL = { KN1: 'KN1. Purpose and meaning of each colour', KN2: 'KN2. Assigning the correct colour', KN3: 'KN3. Actions and referral for each colour', KN4: 'KN4. Recording the colour', KN5: 'KN5. Changes from previous version' };
+const VAL_KM = (() => {
+  const m = { 'Yes': 'បាទ/ចាស', 'No': 'ទេ', "Don't know": 'មិនដឹង', 'Under 2 years': 'តិចជាង ២ ឆ្នាំ', 'Over 10 years': 'លើសពី ១០ ឆ្នាំ' };
+  Object.values(OPT).forEach(list => list.forEach(([, l]) => { m[l.en] = l.km; }));
+  HEALTH_CENTERS.forEach(([, list]) => list.forEach(([en, km]) => { m[en + ' Health Center'] = 'មណ្ឌលសុខភាព' + km; }));
+  return m;
+})();
+const tv = v => lang === 'km' ? (VAL_KM[v] || v) : v;
+const SEP = '; ';
+let RAW = { headers: [], rows: [] }, cmTab = 0, adminReady = false, adLoaded = false;
+
+const col = n => RAW.headers.indexOf(n);
+const cell = (r, n) => { const i = col(n); return i < 0 ? '' : String(r[i] ?? '').trim(); };
+const multi = (r, n) => cell(r, n).split(SEP).map(x => x.trim()).filter(Boolean);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+const f2 = v => v == null ? '–' : v.toFixed(2);
+const tone = m => m >= 4 ? 'var(--good)' : m >= 3 ? 'var(--mid)' : 'var(--bad)';
+const num = v => /^\d+$/.test(v) ? +v : null;
+const normHc = s => s.toLowerCase().replace(/[\s.\-_]+/g, ' ').trim();
+const getKey = () => { try { return sessionStorage.getItem(CONFIG.ADMIN_KEY_STORE) || ''; } catch (e) { return ''; } };
+const setKey = k => { try { k ? sessionStorage.setItem(CONFIG.ADMIN_KEY_STORE, k) : sessionStorage.removeItem(CONFIG.ADMIN_KEY_STORE); } catch (e) {} };
+function showErr(id, m) { const e = $(id); e.textContent = m; e.hidden = !m; }
+
+async function adLoad(keyArg) {
+  const key = (typeof keyArg === 'string' ? keyArg : $('#adKey').value).trim();
+  showErr('#adErr', ''); if (!key) return;
+  if (!serverReady()) { showErr('#adErr', t(AD.noServer)); return; }
+  const b = $('#adLoad'); b.disabled = true; b.textContent = t(AD.loading);
+  try {
+    const res = await fetch(CONFIG.GAS_URL + '?action=list&key=' + encodeURIComponent(key));
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error);
+    RAW = { headers: j.headers, rows: j.rows }; adLoaded = true; setKey(key);
+    adFilters(); $('#adDash').hidden = false; $('#adLogin').hidden = true; adRender();
+  } catch (e) {
+    if (e.message === 'Unauthorized') setKey('');
+    $('#adDash').hidden = true; $('#adLogin').hidden = false;
+    showErr('#adErr', e.message === 'Unauthorized' ? t(AD.wrongKey) : t(AD.loadFail) + e.message);
+  } finally { b.disabled = false; b.textContent = t(AD.load); }
+}
+function adFilters() {
+  const sel = $('#adFOd'), cur = sel.value;
+  const vals = [...new Set(RAW.rows.map(r => cell(r, H.od)).filter(Boolean))].sort();
+  sel.innerHTML = `<option value="">${esc(t(AD.allOd))}</option>` + vals.map(v => `<option value="${esc(v)}">${esc(tv(v))}</option>`).join('');
+  if (vals.includes(cur)) sel.value = cur;
+}
+const adView = () => { const o = $('#adFOd').value; return RAW.rows.filter(r => !o || cell(r, H.od) === o); };
+function hcReports(rows) {   // latest report per health center
+  const m = new Map();
+  rows.filter(r => cell(r, H.rep) === 'Yes').forEach(r => m.set(cell(r, H.od) + '|' + normHc(cell(r, H.hc)), r));
+  return [...m.values()].sort((a, b) => (cell(a, H.od) + cell(a, H.hc)).localeCompare(cell(b, H.od) + cell(b, H.hc)));
+}
+function countBy(rows, n, isMulti) {
+  const c = {};
+  rows.forEach(r => (isMulti ? multi(r, n) : [cell(r, n)]).forEach(v => { if (v) c[v] = (c[v] || 0) + 1; }));
+  return c;
+}
+function hbars(target, counts, total, color) {
+  const e = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...e.map(x => x[1]));
+  $(target).innerHTML = e.length ? e.map(([k, v]) =>
+    `<div class="hrow"><span>${esc(tv(k))}</span><div class="meter"><i style="width:${v / max * 100}%;background:${color}"></i></div><span class="num" style="text-align:right">${v} <small style="color:var(--muted)">${total ? Math.round(v / total * 100) + '%' : ''}</small></span></div>`
+  ).join('') : `<p style="color:var(--muted)">${t(AD.noData)}</p>`;
+}
+const knVals = rows => Object.values(KN_COL).flatMap(c => rows.map(r => num(cell(r, c))).filter(v => v != null && v >= 1 && v <= 5));
+const isCopy = r => ['Yes – hard copy only', 'Yes – electronic copy only', 'Yes – both hard and electronic copy'].includes(cell(r, H.hccopy));
+const isTrained = r => /^Yes/.test(cell(r, H.train));
+const isApplying = r => /^Yes|^Sometimes/.test(cell(r, H.apply));
+
+function odSummary(rows) {
+  const groups = {};
+  rows.forEach(r => { (groups[cell(r, H.od)] = groups[cell(r, H.od)] || []).push(r); });
+  const line = (name, g, cls) => {
+    const heard = g.filter(r => cell(r, H.heard) === 'Yes');
+    return { name, cls, n: g.length, heard: pct(heard.length, g.length), copy: pct(g.filter(isCopy).length, g.length),
+      train: pct(g.filter(isTrained).length, g.length), apply: pct(g.filter(isApplying).length, g.length), kn: f2(mean(knVals(heard))) };
+  };
+  return [...Object.keys(groups).sort().map(k => line(tv(k), groups[k], '')), line(t(AD.total), rows, 'tot')];
+}
+function outTable(reps) {
+  const rows = reps.map(r => {
+    const a = num(cell(r, H.oanc)), d = num(cell(r, H.odel)), s = num(cell(r, H.oseen));
+    return { od: cell(r, H.od), hc: cell(r, H.hc), date: cell(r, H.date), a, d, s, src: cell(r, H.osrc),
+      rawA: cell(r, H.oanc), rawD: cell(r, H.odel), rawS: cell(r, H.oseen) };
+  });
+  const sum = k => rows.reduce((x, r) => x + (r[k] || 0), 0);
+  return { rows, totA: sum('a'), totD: sum('d'), totS: rows.filter(r => r.a != null && r.s).reduce((x, r) => x + r.s, 0), totAwithS: rows.filter(r => r.a != null && r.s).reduce((x, r) => x + r.a, 0) };
+}
+const showNum = raw => raw === "Don't know" ? tv(raw) : (raw || '–');
+
+function adRender() {
+  if (!adLoaded) return;
+  const rows = adView(), n = rows.length, reps = hcReports(rows), out = outTable(reps);
+  const hcs = new Set(rows.map(r => cell(r, H.od) + '|' + normHc(cell(r, H.hc)))).size;
+  const heard = rows.filter(r => cell(r, H.heard) === 'Yes');
+  $('#adKpis').innerHTML = [
+    [n, AD.kResp, 't-blush'], [hcs, AD.kHc, 't-blush'],
+    [pct(heard.length, n), AD.kHeard, 't-lav'], [pct(rows.filter(isCopy).length, n), AD.kCopy, 't-lav'],
+    [pct(rows.filter(isTrained).length, n), AD.kTrain, 't-sage'], [f2(mean(knVals(heard))), AD.kKn, 't-sage'],
+    [`${out.totA} <small style="font-size:13px;font-weight:600">${t(AD.ancShort)}</small> · ${out.totD} <small style="font-size:13px;font-weight:600">${t(AD.delShort)}</small>`, AD.kOut, 't-peach']
+  ].map(([v, l, c]) => `<div class="kpi ${c}"><div class="v">${v}</div><div class="l">${esc(t(l))}</div></div>`).join('');
+
+  $('#adByOd').innerHTML = `<tr><th>${t(AD.thOd)}</th><th class="num">${t(AD.thResp)}</th><th class="num">${t(AD.thHeard)}</th><th class="num">${t(AD.thCopy)}</th><th class="num">${t(AD.thTrain)}</th><th class="num">${t(AD.thApply)}</th><th class="num">${t(AD.thKn)}</th></tr>` +
+    odSummary(rows).map(o => `<tr class="${o.cls}"><td>${esc(o.name)}</td><td class="num">${o.n}</td><td class="num">${o.heard}</td><td class="num">${o.copy}</td><td class="num">${o.train}</td><td class="num">${o.apply}</td><td class="num">${o.kn}</td></tr>`).join('');
+
+  $('#adKn').innerHTML = `<tr><th>${t(AD.thItem)}</th><th class="num">${t(AD.thN)}</th><th class="num">${t(AD.thMean)}</th><th class="num">${t(AD.thGood)}</th><th class="barc"></th></tr>` +
+    KN.map(([id, l]) => {
+      const v = heard.map(r => num(cell(r, KN_COL[id]))).filter(x => x != null), m = mean(v);
+      return `<tr><td>${id}. ${esc(t(l))}</td><td class="num">${v.length}</td><td class="num">${f2(m)}</td><td class="num">${pct(v.filter(x => x >= 4).length, v.length)}</td>
+        <td class="barc"><div class="meter"><i style="width:${m ? m / 5 * 100 : 0}%;background:${m ? tone(m) : 'transparent'}"></i></div></td></tr>`;
+    }).join('');
+
+  hbars('#adHcCopy', countBy(rows, H.hccopy), n, 'var(--lav-ink)');
+  hbars('#adAccess', countBy(heard, H.access, true), heard.length, 'var(--s2)');
+  hbars('#adTrain', countBy(heard, H.train), heard.length, 'var(--s4)');
+  hbars('#adRead', countBy(heard, H.read), heard.length, 'var(--s3)');
+  hbars('#adApply', countBy(heard, H.apply), heard.length, 'var(--s5)');
+  hbars('#adNeeds', countBy(rows, H.needs, true), n, 'var(--brand)');
+
+  $('#adOut3').innerHTML = reps.length ? `<tr><th>${t(AD.thOd)}</th><th>${t(AD.thHcName)}</th><th>${t(AD.thDate)}</th><th class="num">${t(AD.thOanc)}</th><th class="num">${t(AD.thOdel)}</th><th class="num">${t(AD.thSeen)}</th><th class="num">${t(AD.thShare)}</th><th>${t(AD.thSrc)}</th></tr>` +
+    out.rows.map(r => `<tr><td>${esc(tv(r.od))}</td><td>${esc(tv(r.hc))}</td><td>${esc(r.date)}</td><td class="num">${esc(showNum(r.rawA))}</td><td class="num">${esc(showNum(r.rawD))}</td><td class="num">${esc(showNum(r.rawS))}</td>
+      <td class="num">${r.a != null && r.s ? pct(r.a, r.s) : '–'}</td><td>${esc(tv(r.src))}</td></tr>`).join('') +
+    `<tr class="tot"><td colspan="3">${t(AD.total)} (${reps.length} ${t(AD.hcs)})</td><td class="num">${out.totA}</td><td class="num">${out.totD}</td><td class="num">${out.totS || '–'}</td><td class="num">${out.totS ? pct(out.totAwithS, out.totS) : '–'}</td><td></td></tr>`
+    : `<tr><td style="color:var(--muted)">${t(AD.noReports)}</td></tr>`;
+  hbars('#adReasons', countBy(reps, H.oreason, true), reps.length, 'var(--s2)');
+  hbars('#adDest', countBy(reps, H.odest, true), reps.length, 'var(--lav-ink)');
+  adComments(rows);
+
+  const o = $('#adFOd').value;
+  $('#phMeta').textContent = `${t(AD.generated)} ${new Date().toLocaleDateString('en-GB')} · ${n} ${t(AD.responses)} · ${hcs} ${t(AD.hcs)}` + (o ? ` · ${tv(o)}` : '');
+}
+const CM = [[H.okeep, AD.cmIdeas], [H.oreasonx, AD.cmOther], [H.cmt, AD.cmGen]];
+function adComments(rows) {
+  $('#adCmTabs').innerHTML = CM.map(([c, l], i) => `<button type="button" class="${i === cmTab ? 'on' : ''}" data-i="${i}">${esc(t(l))} (${rows.filter(r => cell(r, c)).length})</button>`).join('');
+  $('#adComments').innerHTML = CM.map(([c, l], i) => {
+    const list = rows.filter(r => cell(r, c));
+    return `<div class="cmlist" style="display:${i === cmTab ? 'block' : 'none'}"><h3 class="ph" style="font-size:13px;text-align:left">${esc(t(l))}</h3>` +
+      (list.length ? list.map(r => `<div class="cm">${esc(cell(r, c))}<small>${esc(tv(cell(r, H.hc)))} · ${esc(tv(cell(r, H.od)))}</small></div>`).join('')
+                   : `<p style="color:var(--muted)">${t(AD.noComments)}</p>`) + '</div>';
+  }).join('');
+}
+function loadXLSX() {
+  return window.XLSX ? Promise.resolve() : new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = CONFIG.XLSX_URL; s.onload = res; s.onerror = rej; document.head.append(s);
+  });
+}
+async function adExport() {
+  try { await loadXLSX(); } catch (e) { toast(t(AD.xlsxFail)); return; }
+  const rows = adView(), wb = XLSX.utils.book_new(), out = outTable(hcReports(rows));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([RAW.headers, ...rows]), 'Responses');
+  const ws2 = XLSX.utils.aoa_to_sheet([[t(AD.thOd), t(AD.thHcName), t(AD.thDate), t(AD.thOanc), t(AD.thOdel), t(AD.thSeen), t(AD.thSrc)]]
+    .concat(out.rows.map(r => [tv(r.od), tv(r.hc), r.date, r.a ?? tv(r.rawA), r.d ?? tv(r.rawD), r.s ?? (r.rawS ? tv(r.rawS) : ''), tv(r.src)]))
+    .concat([[t(AD.total), '', '', out.totA, out.totD, out.totS || '', '']]));
+  ws2['!cols'] = [{ wch: 22 }, { wch: 26 }, { wch: 12 }, { wch: 14 }, { wch: 16 }, { wch: 12 }, { wch: 28 }];
+  XLSX.utils.book_append_sheet(wb, ws2, 'HC outflow');
+  const heard = rows.filter(r => cell(r, H.heard) === 'Yes');
+  const ws3 = XLSX.utils.aoa_to_sheet([[t(AD.thOd), t(AD.thResp), t(AD.thHeard), t(AD.thCopy), t(AD.thTrain), t(AD.thApply), t(AD.thKn)]]
+    .concat(odSummary(rows).map(o => [o.name, o.n, o.heard, o.copy, o.train, o.apply, o.kn]))
+    .concat([[], [t(AD.thItem), t(AD.thN), t(AD.thMean), t(AD.thGood)]])
+    .concat(KN.map(([id, l]) => { const v = heard.map(r => num(cell(r, KN_COL[id]))).filter(x => x != null); const m = mean(v);
+      return [id + '. ' + t(l), v.length, m == null ? '' : +m.toFixed(2), pct(v.filter(x => x >= 4).length, v.length)]; })));
+  ws3['!cols'] = [{ wch: 60 }, { wch: 10 }, { wch: 12 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 12 }];
+  XLSX.utils.book_append_sheet(wb, ws3, 'Knowledge summary');
+  XLSX.writeFile(wb, 'ANC_ColourCoding_v2_Survey_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+}
+
+/* ---- change admin password ---- */
+function pwOpen(show) {
+  $('#adPwCard').hidden = !show;
+  ['#adPwCur', '#adPwNew', '#adPwNew2'].forEach(s => { $(s).value = ''; });
+  showErr('#adPwErr', ''); if (show) $('#adPwCur').focus();
+}
+async function pwSave() {
+  const cur = $('#adPwCur').value, nw = $('#adPwNew').value, nw2 = $('#adPwNew2').value;
+  showErr('#adPwErr', '');
+  if (nw.length < 8 || nw.length > 64 || /\s/.test(nw)) return showErr('#adPwErr', t(AD.pwShort));
+  if (nw !== nw2) return showErr('#adPwErr', t(AD.pwMismatch));
+  if (nw === cur) return showErr('#adPwErr', t(AD.pwSame));
+  const b = $('#adPwSave'); b.disabled = true; b.textContent = t(AD.saving);
+  try {
+    const res = await fetch(CONFIG.GAS_URL + '?action=setkey&key=' + encodeURIComponent(cur) + '&newkey=' + encodeURIComponent(nw));
+    const j = await res.json();
+    if (j.ok && j.changed === true) { setKey(nw); pwOpen(false); toast(t(AD.pwDone)); }
+    else showErr('#adPwErr', j.error === 'Unauthorized' ? t(AD.pwWrong) : t(AD.pwFail) + (j.error || ''));
+  } catch (e) { showErr('#adPwErr', t(AD.pwFail) + e.message); }
+  finally { b.disabled = false; b.textContent = b.dataset[lang]; }
+}
+function adSignOut() {
+  setKey(''); adLoaded = false; RAW = { headers: [], rows: [] };
+  pwOpen(false); $('#adDash').hidden = true; $('#adLogin').hidden = false; $('#adKey').value = '';
+}
+function initAdmin() {
+  if (adminReady) return; adminReady = true;
+  $('#adLoad').addEventListener('click', () => adLoad());
+  $('#adKey').addEventListener('keydown', e => { if (e.key === 'Enter') adLoad(); });
+  $('#adRefresh').addEventListener('click', () => adLoad(getKey()));
+  $('#adFOd').addEventListener('change', adRender);
+  $('#adXlsx').addEventListener('click', adExport);
+  $('#adPrint').addEventListener('click', () => window.print());
+  $('#adPwBtn').addEventListener('click', () => pwOpen($('#adPwCard').hidden));
+  $('#adPwCancel').addEventListener('click', () => pwOpen(false));
+  $('#adPwSave').addEventListener('click', pwSave);
+  $('#adPwNew2').addEventListener('keydown', e => { if (e.key === 'Enter') pwSave(); });
+  $('#adOut').addEventListener('click', adSignOut);
+  $('#adLangBtn').addEventListener('click', () => { lang = lang === 'km' ? 'en' : 'km'; applyLang(); });
+  $('#adCmTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cmTab = +b.dataset.i; adComments(adView()); } });
+  const k = getKey(); if (k) adLoad(k);
+}
+
+/* ================== ROUTER ================== */
+function route() {
+  const admin = location.hash === '#admin' || new URLSearchParams(location.search).has('admin');
+  $('#formView').hidden = admin; $('#adminView').hidden = !admin;
+  document.title = admin ? 'ANC Colour Coding v2 Survey — Dashboard' : 'ANC Colour Coding v2 Survey';
+  document.documentElement.lang = lang;
+  if (admin) initAdmin();
+  window.scrollTo({ top: 0 });
+}
+
+/* ================== START ================== */
+$$('img[data-logo]').forEach(i => { i.src = $('#heroLogo').src; });
+build();
+loadDraft();
+applyVisibility();
+applyLang();
+route();
+window.addEventListener('hashchange', route);
+
+$('#form').addEventListener('change', e => {
+  const n = e.target.name, q = QMAP[n];
+  if (q && q.type === 'check' && q.exclusive) {
+    if (e.target.value === q.exclusive && e.target.checked) $$(`input[name="${n}"]`).forEach(i => { if (i !== e.target) i.checked = false; });
+    else if (e.target.checked) { const x = $(`input[name="${n}"][value="${q.exclusive}"]`); if (x) x.checked = false; }
+  }
+  if (/_dk$/.test(n)) { const id = n.slice(0, -3); if (e.target.checked) $('#' + id).value = ''; }
+  if (q && q.type === 'scale') caption(n);
+  const f = e.target.closest('.field'); if (f) f.classList.remove('missing');
+  applyVisibility(); progress(); saveDraft();
+});
+$('#form').addEventListener('input', e => {
+  const tg = e.target;
+  if (tg.classList.contains('nin')) tg.value = tg.value.replace(/\D/g, '').slice(0, 5);
+  if (tg.tagName === 'TEXTAREA') counter(tg.id);
+  const f = tg.closest('.field'); if (f && tg.value) f.classList.remove('missing');
+  progress(); saveDraft();
+});
+$('#form').addEventListener('submit', e => e.preventDefault());
+$('#submitBtn').addEventListener('click', submit);
+$('#langBtn').addEventListener('click', () => { lang = lang === 'km' ? 'en' : 'km'; applyLang(); });
+$('#clearBtn').addEventListener('click', () => { if (confirm(t(MSG.confirmClear))) resetForm(); });
+$('#againBtn').addEventListener('click', () => {
+  resetForm(); $('#thanks').hidden = true; $('#form').hidden = false; $('#dock').hidden = false; window.scrollTo({ top: 0 });
+});
+</script>
+</body>
+</html>
